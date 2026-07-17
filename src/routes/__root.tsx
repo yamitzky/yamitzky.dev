@@ -2,11 +2,12 @@
 import {
   createRootRoute,
   HeadContent,
-  Link,
   Outlet,
   Scripts,
+  useLocation,
 } from '@tanstack/react-router'
 
+import { isEnglishPath, toggleLangHref } from '@/lib/lang'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -30,8 +31,12 @@ export const Route = createRootRoute({
 })
 
 function RootComponent() {
+  const { pathname } = useLocation()
+  const en = isEnglishPath(pathname)
+  const toggle = toggleLangHref(pathname)
+
   return (
-    <html lang="ja">
+    <html lang={en ? 'en' : 'ja'}>
       <head>
         <HeadContent />
       </head>
@@ -46,37 +51,45 @@ function RootComponent() {
         <header className="fixed top-0 left-0 right-0 z-50">
           <div className="mx-4 mt-4">
             <nav className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between glass-card overflow-x-auto">
-              <Link
-                to="/"
+              <a
+                href={en ? '/en' : '/'}
                 className="font-semibold tracking-tight hover:text-[var(--accent)] transition-colors shrink-0"
               >
                 yamitzky.dev
-              </Link>
+              </a>
               <div className="flex items-center gap-1 shrink-0">
+                {!en && (
+                  <a
+                    href="/#presentation"
+                    className="px-2 sm:px-4 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors rounded-lg hover:bg-[var(--bg-elevated)] whitespace-nowrap"
+                  >
+                    Presentations
+                  </a>
+                )}
                 <a
-                  href="/#presentation"
-                  className="px-2 sm:px-4 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors rounded-lg hover:bg-[var(--bg-elevated)] whitespace-nowrap"
-                >
-                  Presentations
-                </a>
-                <a
-                  href="/#oss"
+                  href={en ? '/en#selected-work' : '/#oss'}
                   className="px-2 sm:px-4 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors rounded-lg hover:bg-[var(--bg-elevated)] whitespace-nowrap"
                 >
                   Works
                 </a>
-                <Link
-                  to="/blog"
+                <a
+                  href={en ? '/en/blog' : '/blog'}
                   className="px-2 sm:px-4 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors rounded-lg hover:bg-[var(--bg-elevated)] whitespace-nowrap"
                 >
                   Blog
-                </Link>
-                <Link
-                  to="/resume"
+                </a>
+                <a
+                  href={en ? '/en/resume' : '/resume'}
                   className="px-2 sm:px-4 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors rounded-lg hover:bg-[var(--bg-elevated)] whitespace-nowrap"
                 >
                   Resume
-                </Link>
+                </a>
+                <a
+                  href={toggle}
+                  className="ml-1 px-2 sm:px-3 py-2 text-sm font-medium text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors rounded-lg hover:bg-[var(--bg-elevated)] whitespace-nowrap"
+                >
+                  {en ? 'JA' : 'EN'}
+                </a>
               </div>
             </nav>
           </div>
