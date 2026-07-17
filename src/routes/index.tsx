@@ -6,6 +6,7 @@ import { Presentations } from '@/components/sections/Presentations'
 import { Profile } from '@/components/sections/Profile'
 import { Skills } from '@/components/sections/Skills'
 import { SNS } from '@/components/sections/SNS'
+import { alternateLinks, personJsonLd, seo } from '@/lib/seo'
 import { getArticles } from '@/server/rss'
 
 export const Route = createFileRoute('/')({
@@ -13,6 +14,17 @@ export const Route = createFileRoute('/')({
     const articles = await getArticles()
     return { articles }
   },
+  head: () => ({
+    meta: seo({
+      title: 'Yamitzky / 小笠原みつき',
+      description:
+        'サーバーレスとPythonとReactとBigQueryと猫とKPOPをこよなく愛するCTO',
+      path: '/',
+      lang: 'ja',
+    }),
+    links: alternateLinks('/', '/en'),
+    scripts: [personJsonLd('ja')],
+  }),
   component: Home,
 })
 

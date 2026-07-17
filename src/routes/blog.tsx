@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Blog } from '@/components/sections/Blog'
 import { Profile } from '@/components/sections/Profile'
+import { alternateLinks, seo } from '@/lib/seo'
 import { getArticles } from '@/server/rss'
 
 export const Route = createFileRoute('/blog')({
@@ -9,7 +10,12 @@ export const Route = createFileRoute('/blog')({
     return { articles }
   },
   head: () => ({
-    meta: [{ title: 'Articles — Yamitzky' }],
+    meta: seo({
+      title: 'Articles — Yamitzky',
+      description: 'yamitzky の技術ブログ記事まとめ',
+      path: '/blog',
+      lang: 'ja',
+    }),
     links: [
       {
         rel: 'alternate',
@@ -17,6 +23,7 @@ export const Route = createFileRoute('/blog')({
         title: 'RSS Feed',
         href: '/api/feed',
       },
+      ...alternateLinks('/blog', '/en/blog'),
     ],
   }),
   component: BlogPage,

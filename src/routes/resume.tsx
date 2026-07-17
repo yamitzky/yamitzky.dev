@@ -12,17 +12,18 @@ import {
 } from '@/data/resume'
 import { skillCategories, skills } from '@/data/skills'
 import { unlockResume } from '@/functions/resume'
+import { alternateLinks, seo } from '@/lib/seo'
 
 export const Route = createFileRoute('/resume')({
   head: () => ({
-    meta: [
-      { title: '職務経歴書 | 小笠原みつき' },
-      {
-        name: 'description',
-        content:
-          '小笠原みつき（yamitzky）の職務経歴書。JX通信社CTOとしてのキャリアとスキルをまとめています。',
-      },
-    ],
+    meta: seo({
+      title: '職務経歴書 | 小笠原みつき',
+      description:
+        '小笠原みつき（yamitzky）の職務経歴書。JX通信社CTOとしてのキャリアとスキルをまとめています。',
+      path: '/resume',
+      lang: 'ja',
+    }),
+    links: alternateLinks('/resume', '/en/resume'),
   }),
   component: ResumePage,
 })
