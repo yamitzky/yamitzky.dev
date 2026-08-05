@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { translatedSlugs } from '@/functions/translated-posts'
 import { buildSitemapXml, type SitemapEntry } from '@/lib/sitemap'
 
 export const Route = createFileRoute('/sitemap.xml')({
@@ -49,6 +50,11 @@ export const Route = createFileRoute('/sitemap.xml')({
             ],
           },
         ]
+
+        const slugs = await translatedSlugs()
+        for (const slug of slugs) {
+          entries.push({ path: `/en/blog/${slug}` })
+        }
 
         return new Response(buildSitemapXml(entries), {
           headers: { 'Content-Type': 'application/xml; charset=utf-8' },

@@ -11,6 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ApiFeedRouteImport } from './routes/api/feed'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as EnBlogSlugRouteImport } from './routes/en/blog/$slug'
+import { Route as EnBlogIndexRouteImport } from './routes/en/blog/index'
+import { Route as EnIndexRouteImport } from './routes/en/index'
+import { Route as EnResumeRouteImport } from './routes/en/resume'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -35,9 +39,29 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnResumeRoute = EnResumeRouteImport.update({
+  id: '/en/resume',
+  path: '/en/resume',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiFeedRoute = ApiFeedRouteImport.update({
   id: '/api/feed',
   path: '/api/feed',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnBlogIndexRoute = EnBlogIndexRouteImport.update({
+  id: '/en/blog/',
+  path: '/en/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnBlogSlugRoute = EnBlogSlugRouteImport.update({
+  id: '/en/blog/$slug',
+  path: '/en/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -47,6 +71,10 @@ export interface FileRoutesByFullPath {
   '/resume': typeof ResumeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/feed': typeof ApiFeedRoute
+  '/en/resume': typeof EnResumeRoute
+  '/en': typeof EnIndexRoute
+  '/en/blog/$slug': typeof EnBlogSlugRoute
+  '/en/blog': typeof EnBlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +82,10 @@ export interface FileRoutesByTo {
   '/resume': typeof ResumeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/feed': typeof ApiFeedRoute
+  '/en/resume': typeof EnResumeRoute
+  '/en': typeof EnIndexRoute
+  '/en/blog/$slug': typeof EnBlogSlugRoute
+  '/en/blog': typeof EnBlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +94,45 @@ export interface FileRoutesById {
   '/resume': typeof ResumeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/feed': typeof ApiFeedRoute
+  '/en/resume': typeof EnResumeRoute
+  '/en/': typeof EnIndexRoute
+  '/en/blog/$slug': typeof EnBlogSlugRoute
+  '/en/blog/': typeof EnBlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/blog' | '/resume' | '/sitemap.xml' | '/api/feed'
+  fullPaths:
+    | '/'
+    | '/blog'
+    | '/resume'
+    | '/sitemap.xml'
+    | '/api/feed'
+    | '/en/resume'
+    | '/en'
+    | '/en/blog/$slug'
+    | '/en/blog'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/blog' | '/resume' | '/sitemap.xml' | '/api/feed'
-  id: '__root__' | '/' | '/blog' | '/resume' | '/sitemap.xml' | '/api/feed'
+  to:
+    | '/'
+    | '/blog'
+    | '/resume'
+    | '/sitemap.xml'
+    | '/api/feed'
+    | '/en/resume'
+    | '/en'
+    | '/en/blog/$slug'
+    | '/en/blog'
+  id:
+    | '__root__'
+    | '/'
+    | '/blog'
+    | '/resume'
+    | '/sitemap.xml'
+    | '/api/feed'
+    | '/en/resume'
+    | '/en/'
+    | '/en/blog/$slug'
+    | '/en/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +141,10 @@ export interface RootRouteChildren {
   ResumeRoute: typeof ResumeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiFeedRoute: typeof ApiFeedRoute
+  EnResumeRoute: typeof EnResumeRoute
+  EnIndexRoute: typeof EnIndexRoute
+  EnBlogSlugRoute: typeof EnBlogSlugRoute
+  EnBlogIndexRoute: typeof EnBlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -109,11 +177,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/resume': {
+      id: '/en/resume'
+      path: '/en/resume'
+      fullPath: '/en/resume'
+      preLoaderRoute: typeof EnResumeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/feed': {
       id: '/api/feed'
       path: '/api/feed'
       fullPath: '/api/feed'
       preLoaderRoute: typeof ApiFeedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/blog/': {
+      id: '/en/blog/'
+      path: '/en/blog'
+      fullPath: '/en/blog'
+      preLoaderRoute: typeof EnBlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/blog/$slug': {
+      id: '/en/blog/$slug'
+      path: '/en/blog/$slug'
+      fullPath: '/en/blog/$slug'
+      preLoaderRoute: typeof EnBlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -125,6 +221,10 @@ const rootRouteChildren: RootRouteChildren = {
   ResumeRoute: ResumeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiFeedRoute: ApiFeedRoute,
+  EnResumeRoute: EnResumeRoute,
+  EnIndexRoute: EnIndexRoute,
+  EnBlogSlugRoute: EnBlogSlugRoute,
+  EnBlogIndexRoute: EnBlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -13,9 +13,24 @@ if (!MASTER_KEY) {
 }
 const masterKey: string = MASTER_KEY
 
-const plaintextPath = path.join(process.cwd(), 'resume.plaintext.ts')
+const localeArg = process.argv.find((a) => a.startsWith('--locale='))
+const locale = localeArg ? localeArg.split('=')[1] : 'ja'
+if (locale !== 'ja' && locale !== 'en') {
+  console.error(`Error: unsupported --locale=${locale} (expected ja or en)`)
+  process.exit(1)
+}
+
+const plaintextPath = path.join(
+  process.cwd(),
+  locale === 'en' ? 'resume-en.plaintext.ts' : 'resume.plaintext.ts'
+)
 const legacyPath = path.join(process.cwd(), 'src/data/resume.ts')
-const outputPath = path.join(process.cwd(), 'src/data/resume.encrypted.json')
+const outputPath = path.join(
+  process.cwd(),
+  locale === 'en'
+    ? 'src/data/resume-en.encrypted.json'
+    : 'src/data/resume.encrypted.json'
+)
 
 type Artifact = {
   title: string
@@ -44,12 +59,15 @@ async function main() {
     console.log(`Loading from ${plaintextPath}`)
     const module = await import(plaintextPath)
     workExperiences = module.workExperiences
-  } else {
+  } else if (locale === 'ja') {
     console.log(
       `${plaintextPath} not found, loading from ${legacyPath} (initial encryption)`
     )
     const module = await import(legacyPath)
     workExperiences = module.workExperiences
+  } else {
+    console.error(`Error: ${plaintextPath} is required for --locale=en`)
+    process.exit(1)
   }
 
   if (!workExperiences || !Array.isArray(workExperiences)) {
