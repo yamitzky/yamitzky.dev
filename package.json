@@ -5,18 +5,55 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "lint": "next lint && tsc --noEmit",
+    "postinstall": "patch-package"
   },
   "dependencies": {
-    "next": "^10.0.0",
-    "react": "17.0.1",
-    "react-dom": "17.0.1",
+    "@emotion/react": "^11.4.1",
+    "@emotion/styled": "^11.3.0",
+    "@xstyled/emotion": "^3.0.2",
+    "@xstyled/system": "^3.0.2",
+    "next": "latest",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
     "xml2js": "^0.4.23"
   },
   "devDependencies": {
     "@types/node": "^14.14.3",
-    "@types/react": "^16.9.53",
-    "prettier": "^2.1.2",
-    "typescript": "^4.0.3"
+    "@types/react": "^17.0.19",
+    "@types/terser-webpack-plugin": "^5.0.4",
+    "@types/xml2js": "^0.4.9",
+    "patch-package": "^6.4.7",
+    "typescript": "^4.4.2"
+  },
+  "optionalDependencies": {
+    "@typescript-eslint/eslint-plugin": "^4.29.3",
+    "eslint": "^7.32.0",
+    "eslint-config-next": "^11.1.0",
+    "eslint-config-prettier": "^8.3.0",
+    "eslint-config-standard-with-typescript": "^20.0.0",
+    "eslint-plugin-node": "^11.1.0",
+    "eslint-plugin-promise": "^5.1.0",
+    "husky": "^7.0.2",
+    "lint-staged": "^11.1.2",
+    "postinstall-postinstall": "^2.1.0",
+    "prettier": "^2.3.2"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  },
+  "lint-staged": {
+    "src/**/*.{ts,tsx}": [
+      "eslint --fix --no-ignore",
+      "prettier --write",
+      "git add"
+    ],
+    "**/*.{json,yml,yaml,html}": [
+      "prettier --write",
+      "git add"
+    ]
   }
 }

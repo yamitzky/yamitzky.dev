@@ -11,7 +11,7 @@ import { Profile } from '~/components/Profile'
 import { Divider } from '~/components/Divider'
 import { Breadcrumb } from '~/components/Breadcrumb'
 
-type Props = {
+interface Props {
   articles: Article[]
   page: 'top' | 'blog'
 }
@@ -21,14 +21,14 @@ async function getAtom(platform: Platform, url: string): Promise<Article[]> {
   const text = await res.text()
   const obj = await parseStringPromise(text)
   if (obj.rss) {
-    return obj.rss.channel[0].item.map((e) => ({
+    return obj.rss.channel[0].item.map((e: any) => ({
       title: e.title[0],
       published: new Date(e.pubDate[0]).toISOString(),
       link: e.link[0],
       platform,
     }))
   } else {
-    return obj.feed.entry.map((e) => ({
+    return obj.feed.entry.map((e: any) => ({
       title: e.title[0],
       published: new Date(e.published[0]).toISOString(),
       link: e.link[0].$.href,
@@ -63,7 +63,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   return {
     props: {
       articles,
-      page: (params.slug?.[0] as any) || 'top',
+      page: (params?.slug?.[0] as any) || 'top',
     },
     revalidate: 600,
   }

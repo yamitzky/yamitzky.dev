@@ -1,6 +1,6 @@
 import { NextPage, NextPageContext } from 'next'
 
-type Props = {
+interface Props {
   message: string
 }
 
@@ -8,8 +8,10 @@ const Error: NextPage<Props> = ({ message }) => {
   return <p>{message}</p>
 }
 
-export const getInitialProps = ({ err }: NextPageContext) => {
-  return { message: err.message }
+export const getInitialProps = ({
+  err,
+}: NextPageContext): { message?: string } => {
+  return { message: err?.message }
 }
 
 export default Error

@@ -1,17 +1,17 @@
-import React, { useCallback, useState } from 'react'
-import styles from '~/styles/Article.module.css'
 import Link from 'next/link'
+import React from 'react'
+import styles from '~/styles/Article.module.css'
 
 export type Platform = 'jxpress' | 'yamitzky' | 'qiita' | 'note'
 
-export type Article = {
+export interface Article {
   title: string
   published: string
   link: string
   platform: Platform
 }
 
-type Props = {
+interface Props {
   articles: Article[]
   short?: boolean
 }
@@ -24,7 +24,7 @@ export const Blog: React.FC<Props> = ({ articles, short }) => {
         {articles.map((article) => (
           <li key={article.link}>
             {article.published.slice(0, 10)}{' '}
-            <a href={article.link} target="_blank">
+            <a href={article.link} target="_blank" rel="noreferrer">
               「{article.title}」
             </a>
             {article.platform === 'jxpress' && '(JX)'}

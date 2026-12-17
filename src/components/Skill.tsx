@@ -1,8 +1,9 @@
-import React from 'react'
+import { x } from '@xstyled/emotion'
+import React, { ComponentProps } from 'react'
 
-export const Skill: React.FC = () => {
+export const Skill: React.FC<ComponentProps<typeof x.section>> = (props) => {
   return (
-    <>
+    <x.section {...props}>
       <h2 id="skill">😻 スキル 😻</h2>
       <ul>
         <li>TypeScript, React, Next.js, Gatsby</li>
@@ -19,6 +20,6 @@ export const Skill: React.FC = () => {
         <li>HTML/CSS</li>
         <li>Ruby</li>
       </ul>
-    </>
+    </x.section>
   )
 }
